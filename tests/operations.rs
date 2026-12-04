@@ -791,13 +791,13 @@ async fn v1_vedic_calculate() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v1/vedic/calculate"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#))
         .respond_with(json_response(200, r#"{"ascendant": {"degree": 1, "nakshatra": {"id": 1, "lord": "x", "name": "x", "pada": 1}, "sign": "x"}, "ayanamsha": "x", "house_system": "x", "houses": [], "node_type": "x", "planets": [], "sade_sati": {"active": false, "description": "x", "moon_sign": "x", "moon_sign_id": 1, "reference_date": "x", "saturn_absolute_degree": 1, "saturn_degree_in_sign": 1, "saturn_is_retrograde": false, "saturn_sign": "x", "saturn_sign_id": 1, "timezone": "x"}, "timezone_used": "x", "vimshottari_dasha": []}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::VedicChartRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client
         .vedic()
@@ -812,13 +812,13 @@ async fn v1_vedic_chart() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v1/vedic/chart"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#))
         .respond_with(json_response(200, r#"{"ascendant": {"degree": 1, "nakshatra": {"id": 1, "lord": "x", "name": "x", "pada": 1}, "sign": "x"}, "ayanamsha": "x", "houses": [], "planets": [], "timezone_used": "x"}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::BaseChartRequestV1 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client.vedic().chart_v1(&body).await.expect("call succeeds");
     let _ = result;
@@ -850,7 +850,7 @@ async fn v1_vedic_dasha() {
     Mock::given(method("POST"))
         .and(path("/api/v1/vedic/dasha"))
         .and(loose_json(
-            r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#,
+            r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#,
         ))
         .respond_with(json_response(
             200,
@@ -860,7 +860,7 @@ async fn v1_vedic_dasha() {
         .mount(&server)
         .await;
     let body: types::DashaRequestV1 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client.vedic().dasha_v1(&body).await.expect("call succeeds");
     let _ = result;
@@ -871,13 +871,13 @@ async fn v1_vedic_dasha_insights() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v1/vedic/dasha/insights"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#))
         .respond_with(json_response(200, r#"{"facts": [], "importance": [], "meta": {"active_fact_count": 1, "birth_datetime_context": {}, "detector_version": "x", "generated_at": "x", "generated_fact_count": 1, "levels_requested": 1, "system": "x"}, "summary": {}}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::DashaRequestV1 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client
         .vedic()
@@ -892,13 +892,13 @@ async fn v1_vedic_gochar_timeline() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v1/vedic/gochar/timeline"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#))
         .respond_with(json_response(200, r#"{"input": {"include_dasha_overlay": false, "transit_hour": 1, "transit_minute": 1, "transit_planets": [], "transit_tz_str": "x"}, "meta": {"day_count": 1, "generated_at": "x", "generated_window_count": 1, "range_end": "x", "range_start": "x", "timezone": "x"}, "windows": []}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::VedicGocharTimelineRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#).expect("sample request decodes");
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#).expect("sample request decodes");
     let result = client
         .vedic()
         .gochar()
@@ -913,13 +913,13 @@ async fn v1_vedic_gochar_timeline_insights() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v1/vedic/gochar/timeline/insights"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#))
         .respond_with(json_response(200, r#"{"facts": [], "importance": [], "meta": {"detector_version": "x", "generated_at": "x", "generated_fact_count": 1, "range_end": "x", "range_start": "x", "system": "x", "timeline_window_count": 1, "timezone": "x"}, "summary": {}}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::VedicGocharTimelineRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#).expect("sample request decodes");
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#).expect("sample request decodes");
     let result = client
         .vedic()
         .gochar()
@@ -934,13 +934,13 @@ async fn v1_vedic_match() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v1/vedic/match"))
-        .and(loose_json(r#"{"p1": {"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}, "p2": {"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}}"#))
+        .and(loose_json(r#"{"p1": {"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}, "p2": {"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}}"#))
         .respond_with(json_response(200, r#"{"max_score": 1, "p1_details": {"moon_nakshatra": "x", "moon_sign": "x"}, "p2_details": {"moon_nakshatra": "x", "moon_sign": "x"}, "percentage": 1, "recommendation": "x", "scores": {}, "total_score": 1}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::MatchRequest =
-        serde_json::from_str(r#"{"p1": {"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}, "p2": {"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}}"#).expect("sample request decodes");
+        serde_json::from_str(r#"{"p1": {"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}, "p2": {"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}}"#).expect("sample request decodes");
     let result = client.vedic().match_v1(&body).await.expect("call succeeds");
     let _ = result;
 }
@@ -971,13 +971,13 @@ async fn v1_vedic_strength() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v1/vedic/strength"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#))
         .respond_with(json_response(200, r#"{"ashtakavarga": {"bhinnashtakavarga": {"Jupiter": [], "Mars": [], "Mercury": [], "Moon": [], "Saturn": [], "Sun": [], "Venus": []}, "sarvashtakavarga": [], "total_points": 1}, "shadbala": {}}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::BaseChartRequestV1 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client
         .vedic()
@@ -992,13 +992,13 @@ async fn v1_vedic_transits_insights() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v1/vedic/transits/insights"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "transit_day": 1, "transit_month": 1, "transit_year": 1, "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "transit_day": 1, "transit_month": 1, "transit_year": 1, "year": 1}"#))
         .respond_with(json_response(200, r#"{"facts": [], "importance": [], "meta": {"birth_datetime_context": {}, "detector_version": "x", "generated_at": "x", "generated_fact_count": 1, "system": "x", "transit_datetime_context": {}}, "summary": {}}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::VedicTransitInsightsRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "transit_day": 1, "transit_month": 1, "transit_year": 1, "year": 1}"#).expect("sample request decodes");
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "transit_day": 1, "transit_month": 1, "transit_year": 1, "year": 1}"#).expect("sample request decodes");
     let result = client
         .vedic()
         .transits()
@@ -1014,14 +1014,14 @@ async fn v1_vedic_vargas() {
     Mock::given(method("POST"))
         .and(path("/api/v1/vedic/vargas"))
         .and(loose_json(
-            r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#,
+            r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#,
         ))
         .respond_with(json_response(200, r#"{"vargas": {}}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::VargaRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client
         .vedic()
@@ -1036,13 +1036,13 @@ async fn v1_vedic_yogas() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v1/vedic/yogas"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#))
         .respond_with(json_response(200, r#"{"sade_sati": {"active": false, "description": "x", "moon_sign": "x", "moon_sign_id": 1, "reference_date": "x", "saturn_absolute_degree": 1, "saturn_degree_in_sign": 1, "saturn_is_retrograde": false, "saturn_sign": "x", "saturn_sign_id": 1, "timezone": "x"}, "yogas": []}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::BaseChartRequestV1 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client.vedic().yogas_v1(&body).await.expect("call succeeds");
     let _ = result;
@@ -2129,13 +2129,13 @@ async fn v2_vedic_calculate() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v2/vedic/calculate"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#))
         .respond_with(json_response(200, r#"{"ayanamsha": "x", "chart": {"ascendant": {"degree": 1, "nakshatra": {"id": 1, "lord": "x", "name": "x", "pada": 1}, "sign": "x", "sign_id": 1}, "houses": [], "metadata": {"ayanamsha": "x", "endpoint_version": "x", "house_system": "x", "node_type": "x", "ruleset_version": "x", "timezone_used": "x"}, "planets": [], "sade_sati": {}}, "metadata": {}, "timezone_used": "x"}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::CalculateRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client
         .vedic()
@@ -2150,13 +2150,13 @@ async fn v2_vedic_chart() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v2/vedic/chart"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#))
         .respond_with(json_response(200, r#"{"ascendant": {"degree": 1, "nakshatra": {"id": 1, "lord": "x", "name": "x", "pada": 1}, "sign": "x", "sign_id": 1}, "houses": [], "metadata": {"ayanamsha": "x", "endpoint_version": "x", "house_system": "x", "node_type": "x", "ruleset_version": "x", "timezone_used": "x"}, "planets": [], "sade_sati": {}}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::ChartRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client.vedic().chart(&body).await.expect("call succeeds");
     let _ = result;
@@ -2203,13 +2203,13 @@ async fn v2_vedic_dasha() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v2/vedic/dasha"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#))
         .respond_with(json_response(200, r#"{"active_periods": [], "birth_balance": {"actual_start": "x", "birth_date": "x", "elapsed_fraction": 1, "elapsed_years": 1, "end": "x", "full_duration_years": 1, "lord": "x", "remaining_fraction": 1, "remaining_years": 1}, "metadata": {"ayanamsha": "x", "dasha_mode": "classical", "endpoint_version": "x", "house_system": "x", "levels_requested": 1, "node_type": "x", "reference_date": "x", "ruleset_version": "x", "system": "x", "timezone_used": "x"}, "moon_nakshatra": {"id": 1, "lord": "x", "name": "x", "pada": 1}, "timeline": []}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::DashaRequestV2 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client.vedic().dasha(&body).await.expect("call succeeds");
     let _ = result;
@@ -2220,13 +2220,13 @@ async fn v2_vedic_dasha_insights() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v2/vedic/dasha/insights"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#))
         .respond_with(json_response(200, r#"{"facts": [], "importance": [], "meta": {"active_fact_count": 1, "birth_datetime_context": {}, "detector_version": "x", "generated_at": "x", "generated_fact_count": 1, "levels_requested": 1, "system": "x"}, "summary": {}}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::DashaRequestV2 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client
         .vedic()
@@ -2241,13 +2241,13 @@ async fn v2_vedic_gochar_timeline() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v2/vedic/gochar/timeline"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#))
         .respond_with(json_response(200, r#"{"input": {"include_dasha_overlay": false, "transit_hour": 1, "transit_minute": 1, "transit_planets": [], "transit_tz_str": "x"}, "meta": {"ayanamsha": "x", "day_count": 1, "endpoint": "x", "generated_at": "x", "generated_window_count": 1, "house_system": "x", "node_type": "x", "range_end": "x", "range_start": "x", "ruleset_version": "x", "timezone": "x", "version": "x"}, "windows": []}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::GocharTimelineRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#).expect("sample request decodes");
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#).expect("sample request decodes");
     let result = client
         .vedic()
         .gochar()
@@ -2262,13 +2262,13 @@ async fn v2_vedic_gochar_timeline_insights() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v2/vedic/gochar/timeline/insights"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#))
         .respond_with(json_response(200, r#"{"facts": [], "importance": [], "meta": {"detector_version": "x", "endpoint_version": "x", "generated_at": "x", "generated_fact_count": 1, "range_end": "x", "range_start": "x", "ruleset_version": "x", "source_timeline_version": "x", "system": "x", "timeline_window_count": 1, "timezone": "x"}, "summary": {}}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::GocharTimelineRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#).expect("sample request decodes");
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#).expect("sample request decodes");
     let result = client
         .vedic()
         .gochar()
@@ -2303,13 +2303,13 @@ async fn v2_vedic_horoscope_daily_personal() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v2/vedic/horoscope/daily/personal"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#))
         .respond_with(json_response(200, r#"{"dasha": {}, "influences": {}, "meta": {}, "narrative": {"best_use": "x", "caution": "x", "opportunity": "x", "summary": "x"}, "panchang": {}, "profile": {}, "remedy": {"avoid": "x", "basis": {}, "focus": "x", "reflection": "x", "simple_action": "x"}, "scores": {}, "sections": [], "theme": {"headline": "x", "panchang_mood": "x"}, "timing": {}}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::DailyVedicHoroscopeRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client
         .vedic()
@@ -2346,13 +2346,13 @@ async fn v2_vedic_kp() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v2/vedic/kp"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#))
         .respond_with(json_response(200, r#"{"angles": {"armc": 1, "ascendant": 1, "midheaven": 1, "vertex": 1}, "ascendant": {"absolute_degree": 1, "degree_in_sign": 1, "house": 1, "nakshatra": {"end_degree": 1, "id": 1, "lord": "x", "name": "x", "pada": 1, "progress": 1, "start_degree": 1}, "sign": "x", "sign_id": 1, "sign_lord": "x", "star_lord": "x", "sub_lord": "x", "sub_sub_lord": "x", "subdivision": {"boundary_policy": "x", "sub": {"end_degree": 1, "lord": "x", "offset_degrees": 1, "progress": 1, "sequence_index": 1, "span_degrees": 1, "start_degree": 1}, "sub_sub": {"end_degree": 1, "lord": "x", "offset_degrees": 1, "progress": 1, "sequence_index": 1, "span_degrees": 1, "start_degree": 1}}}, "ayanamsha": {"id": "x", "name": "x", "value_degrees": 1}, "birth": {"lat": 1, "lng": 1, "local_datetime": "x", "timezone_used": "x"}, "cuspal_sub_lord_table": [], "cusps": [], "dasha": {"active_periods": [], "birth_balance": {"actual_start": "x", "birth_date": "x", "elapsed_fraction": 1, "elapsed_years": 1, "end": "x", "full_duration_years": 1, "lord": "x", "remaining_fraction": 1, "remaining_years": 1}, "kp_context": {"active_periods": [], "calculation_basis": "x", "lord_significators": {}}, "metadata": {"ayanamsha": "x", "endpoint_version": "x", "house_system": "x", "levels_requested": 1, "moon_degree_policy": "x", "node_type": "x", "reference_date": "x", "ruleset_version": "x", "system": "x", "timezone_used": "x"}, "moon_nakshatra": {"id": 1, "lord": "x", "name": "x", "pada": 1}, "timeline": []}, "house_significators": [], "metadata": {"ayanamsha": "x", "calculation_engine": "x", "endpoint_version": "x", "house_code": "x", "house_system": "x", "julian_day_ut": 1, "node_policy": "x", "node_type": "x", "planet_position_policy": "x", "ruleset_version": "x", "significator_policy": "x", "subdivision_basis": "x", "subdivision_boundary_policy": "x", "timezone_used": "x"}, "planet_significators": [], "planets": [], "ruling_planets": {"ascendant": {"absolute_degree": 1, "sign_lord": "x", "star_lord": "x", "sub_lord": "x", "sub_sub_lord": "x"}, "components": [], "day_lord": "x", "day_lord_policy": "x", "moment": "x", "moment_basis": "x", "moon": {"absolute_degree": 1, "sign_lord": "x", "star_lord": "x", "sub_lord": "x", "sub_sub_lord": "x"}, "ordered_unique": [], "ranked_by_repetition": [], "selection_order": [], "timezone_used": "x"}, "system": {"id": "x", "name": "x", "ruleset_version": "x"}}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::KPChartRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client.vedic().kp(&body).await.expect("call succeeds");
     let _ = result;
@@ -2364,14 +2364,14 @@ async fn v2_vedic_kp_render() {
     Mock::given(method("POST"))
         .and(path("/api/v2/vedic/kp/render"))
         .and(loose_json(
-            r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#,
+            r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#,
         ))
         .respond_with(raw_response(200, "image/png", b"\x89PNG\x0d\x0a\x1a\x0a"))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::KPChartRenderRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client
         .vedic()
@@ -2386,13 +2386,13 @@ async fn v2_vedic_match() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v2/vedic/match"))
-        .and(loose_json(r#"{"person1": {"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}, "person2": {"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}}"#))
+        .and(loose_json(r#"{"person1": {"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}, "person2": {"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}}"#))
         .respond_with(json_response(200, r#"{"ashtakoota": {"kootas": [], "max_score": 1, "percentage": 1, "recommendation": "x", "score": 1}, "doshas": {"bhakoot": {"active": false, "max_score": 1, "message": "x", "score": 1}, "manglik": {"compatibility": {}, "person1": {"available": false, "message": "x", "reference_frames": []}, "person2": {"available": false, "message": "x", "reference_frames": []}}, "nadi": {"active": false, "max_score": 1, "message": "x", "score": 1}}, "metadata": {"calculation_basis": "x", "endpoint_version": "x", "person1_input_mode": "x", "person2_input_mode": "x", "ruleset_version": "x"}, "persons": [], "summary": {"max_score": 1, "minimum_traditional_threshold": 1, "passes_minimum_threshold": false, "risk_flags": [], "total_score": 1}}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::MatchV2Request =
-        serde_json::from_str(r#"{"person1": {"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}, "person2": {"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}}"#).expect("sample request decodes");
+        serde_json::from_str(r#"{"person1": {"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}, "person2": {"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}}"#).expect("sample request decodes");
     let result = client.vedic().r#match(&body).await.expect("call succeeds");
     let _ = result;
 }
@@ -2402,13 +2402,13 @@ async fn v2_vedic_muhurat_personalized_search() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v2/vedic/muhurat/personalized-search"))
-        .and(loose_json(r#"{"end_date": "2026-01-15", "start_date": "2026-01-15", "subject": {"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}}"#))
+        .and(loose_json(r#"{"end_date": "2026-01-15", "start_date": "2026-01-15", "subject": {"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}}"#))
         .respond_with(json_response(200, r#"{"best_windows": [], "metadata": {"ayanamsha": "x", "calculation_basis": "x", "endpoint_version": "x", "ruleset_version": "x", "timezone_used": "x"}, "purpose": "x", "range": {"day_count": 1, "end_date": "x", "start_date": "x"}}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::VedicMuhuratPersonalizedSearchRequest =
-        serde_json::from_str(r#"{"end_date": "2026-01-15", "start_date": "2026-01-15", "subject": {"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}}"#).expect("sample request decodes");
+        serde_json::from_str(r#"{"end_date": "2026-01-15", "start_date": "2026-01-15", "subject": {"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}}"#).expect("sample request decodes");
     let result = client
         .vedic()
         .muhurat()
@@ -2445,13 +2445,13 @@ async fn v2_vedic_panchang() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v2/vedic/panchang"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#))
         .respond_with(json_response(200, r#"{"date": "x", "karanas": [], "location": {"lat": -90.0, "lng": -180.0}, "lunar_month": {"amanta": false, "month_type": "regular", "name": "x", "number": 1, "vikram_samvat": 1, "vikram_samvat_convention": "chaitra_shukladi"}, "metadata": {"ayanamsha": "x", "calculation_basis": "x", "calendar_ruleset_version": "x", "endpoint_version": "x", "request_local_time": "x", "ruleset_version": "x", "timezone_used": "x"}, "nakshatra": {"ends_at": "x", "ends_at_iso": "x", "lord": "x", "name": "x", "number": 1, "pada": 1}, "rahu_kalam": {}, "request_time_panchang": {"karana": {}, "moon_sign": {"degree": 1, "name": "x", "sign_id": 1}, "nakshatra": {}, "sun_sign": {"degree": 1, "name": "x", "sign_id": 1}, "tithi": {}, "yoga": {}}, "sunrise": "x", "sunset": "x", "tithi": {"ends_at": "x", "ends_at_iso": "x", "name": "x", "number": 1, "paksha": "x"}, "weekday": {"name": "x", "number": 1}, "yoga": {"ends_at": "x", "ends_at_iso": "x", "name": "x", "number": 1}}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::PanchangRequestV2 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client.vedic().panchang(&body).await.expect("call succeeds");
     let _ = result;
@@ -2478,13 +2478,13 @@ async fn v2_vedic_strength() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v2/vedic/strength"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#))
         .respond_with(json_response(200, r#"{"ashtakavarga": {"bhinnashtakavarga": {}, "prastharashtakavarga": {}, "sarvashtakavarga": [], "total_points": 1}, "metadata": {"ashtakavarga_engine": "x", "ayanamsha": "x", "dig_bala_basis": "x", "endpoint_version": "x", "house_system": "x", "node_type": "x", "ruleset_version": "x", "shadbala_engine": "x", "timezone_used": "x"}, "shadbala": {}}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::BaseChartRequestV2 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client.vedic().strength(&body).await.expect("call succeeds");
     let _ = result;
@@ -2495,13 +2495,13 @@ async fn v2_vedic_vargas() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v2/vedic/vargas"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#))
         .respond_with(json_response(200, r#"{"metadata": {"ayanamsha": "x", "calibrated_divisions": [], "endpoint_version": "x", "house_system": "x", "node_type": "x", "requested_divisions": [], "ruleset_version": "x", "supported_divisions": [], "timezone_used": "x"}, "vargas": {}}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::VargasRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client.vedic().vargas(&body).await.expect("call succeeds");
     let _ = result;
@@ -2513,14 +2513,14 @@ async fn v2_vedic_visual_chart() {
     Mock::given(method("POST"))
         .and(path("/api/v2/vedic/visual/chart"))
         .and(loose_json(
-            r#"{"day": 1, "divisions": [1], "hour": 1, "minute": 1, "month": 1, "year": 1}"#,
+            r#"{"day": 1, "divisions": [1], "hour": 0, "minute": 0, "month": 1, "year": 1}"#,
         ))
         .respond_with(raw_response(200, "image/png", b"\x89PNG\x0d\x0a\x1a\x0a"))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::VedicVisualChartRequest = serde_json::from_str(
-        r#"{"day": 1, "divisions": [1], "hour": 1, "minute": 1, "month": 1, "year": 1}"#,
+        r#"{"day": 1, "divisions": [1], "hour": 0, "minute": 0, "month": 1, "year": 1}"#,
     )
     .expect("sample request decodes");
     let result = client
@@ -2537,13 +2537,13 @@ async fn v2_vedic_yogas() {
     let (server, client) = setup().await;
     Mock::given(method("POST"))
         .and(path("/api/v2/vedic/yogas"))
-        .and(loose_json(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#))
+        .and(loose_json(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#))
         .respond_with(json_response(200, r#"{"metadata": {"ayanamsha": "x", "endpoint_version": "x", "evaluated_rule_ids": [], "house_system": "x", "node_type": "x", "ruleset_version": "x", "timezone_used": "x"}, "sade_sati": {}, "summary": {"active": 1, "by_category": {}, "by_type": {}, "inactive": 1, "total_evaluated": 1}, "yogas": []}"#))
         .expect(1)
         .mount(&server)
         .await;
     let body: types::BaseChartRequestV2 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .expect("sample request decodes");
     let result = client.vedic().yogas(&body).await.expect("call succeeds");
     let _ = result;

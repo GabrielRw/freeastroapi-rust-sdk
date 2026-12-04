@@ -5018,21 +5018,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -5114,21 +5122,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -9779,21 +9795,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -10839,6 +10863,9 @@
           "timezone_used": {
             "title": "Timezone Used",
             "type": "string"
+          },
+          "ephemeris": {
+            "$ref": "#/components/schemas/EphemerisInfo"
           }
         },
         "required": [
@@ -11001,21 +11028,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -14712,21 +14747,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -14935,6 +14978,7 @@
         "type": "object"
       },
       "DashaActivePeriod": {
+        "additionalProperties": true,
         "properties": {
           "level": {
             "title": "Level",
@@ -15001,6 +15045,7 @@
         "type": "object"
       },
       "DashaBalance": {
+        "additionalProperties": true,
         "properties": {
           "lord": {
             "title": "Lord",
@@ -15054,6 +15099,7 @@
         "type": "object"
       },
       "DashaMetadata": {
+        "additionalProperties": true,
         "properties": {
           "endpoint_version": {
             "title": "Endpoint Version",
@@ -15078,6 +15124,9 @@
           "timezone_used": {
             "title": "Timezone Used",
             "type": "string"
+          },
+          "ephemeris": {
+            "$ref": "#/components/schemas/EphemerisInfo"
           },
           "system": {
             "title": "System",
@@ -15125,21 +15174,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -15235,21 +15292,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -15348,6 +15413,16 @@
               "astrosage"
             ],
             "title": "Dasha Mode",
+            "type": "string"
+          },
+          "boundary_precision": {
+            "default": "date",
+            "description": "date: calendar-date boundaries (default). datetime: exact boundary instants from the unrounded Moon and 365.25-day years, added as start_datetime/end_datetime in UTC (requires dasha_mode=classical).",
+            "enum": [
+              "date",
+              "datetime"
+            ],
+            "title": "Boundary Precision",
             "type": "string"
           }
         },
@@ -16632,6 +16707,41 @@
           "station"
         ],
         "title": "EphemerisGridCell",
+        "type": "object"
+      },
+      "EphemerisInfo": {
+        "description": "Ephemeris engine that computed a response (calculation provenance).",
+        "properties": {
+          "provider": {
+            "title": "Provider",
+            "type": "string"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          },
+          "data": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Data"
+          }
+        },
+        "required": [
+          "provider",
+          "name",
+          "version"
+        ],
+        "title": "EphemerisInfo",
         "type": "object"
       },
       "EphemerisMeta": {
@@ -20714,6 +20824,7 @@
               }
             ],
             "default": false,
+            "description": "Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets[] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.",
             "title": "Chiron Invisible Door"
           },
           "chiron_visible_door": {
@@ -20726,6 +20837,7 @@
               }
             ],
             "default": false,
+            "description": "Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets[] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.",
             "title": "Chiron Visible Door"
           },
           "true_node": {
@@ -20978,6 +21090,7 @@
                 "type": "null"
               }
             ],
+            "description": "Extra bodies and points to add to planets[], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.",
             "title": "Include Features"
           },
           "include_dominants": {
@@ -22759,21 +22872,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -27563,21 +27684,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -27748,21 +27877,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -36022,6 +36159,7 @@
               }
             ],
             "default": false,
+            "description": "Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets[] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.",
             "title": "Chiron Invisible Door"
           },
           "chiron_visible_door": {
@@ -36034,6 +36172,7 @@
               }
             ],
             "default": false,
+            "description": "Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets[] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.",
             "title": "Chiron Visible Door"
           },
           "true_node": {
@@ -36286,6 +36425,7 @@
                 "type": "null"
               }
             ],
+            "description": "Extra bodies and points to add to planets[], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.",
             "title": "Include Features"
           },
           "include_dominants": {
@@ -37702,6 +37842,7 @@
               }
             ],
             "default": false,
+            "description": "Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets[] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.",
             "title": "Chiron Invisible Door"
           },
           "chiron_visible_door": {
@@ -37714,6 +37855,7 @@
               }
             ],
             "default": false,
+            "description": "Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets[] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.",
             "title": "Chiron Visible Door"
           },
           "true_node": {
@@ -37966,6 +38108,7 @@
                 "type": "null"
               }
             ],
+            "description": "Extra bodies and points to add to planets[], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.",
             "title": "Include Features"
           },
           "include_dominants": {
@@ -39779,20 +39922,28 @@
             "type": "integer"
           },
           "month": {
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "default": 12,
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "default": 0,
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -39855,21 +40006,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -52466,6 +52625,9 @@
           "generated_fact_count": {
             "title": "Generated Fact Count",
             "type": "integer"
+          },
+          "ephemeris": {
+            "$ref": "#/components/schemas/EphemerisInfo"
           }
         },
         "required": [
@@ -53131,6 +53293,9 @@
               }
             ],
             "title": "Resolved Time"
+          },
+          "ephemeris": {
+            "$ref": "#/components/schemas/EphemerisInfo"
           }
         },
         "required": [
@@ -53782,6 +53947,9 @@
             ],
             "title": "Resolved Time"
           },
+          "ephemeris": {
+            "$ref": "#/components/schemas/EphemerisInfo"
+          },
           "chart_id": {
             "title": "Chart Id",
             "type": "string"
@@ -53891,6 +54059,9 @@
               }
             ],
             "title": "Resolved Time"
+          },
+          "ephemeris": {
+            "$ref": "#/components/schemas/EphemerisInfo"
           }
         },
         "required": [
@@ -54604,8 +54775,15 @@
             "type": "number"
           },
           "house": {
-            "title": "House",
-            "type": "integer"
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "House"
           },
           "retrograde": {
             "title": "Retrograde",
@@ -54633,7 +54811,6 @@
           "sign",
           "pos",
           "abs_pos",
-          "house",
           "retrograde",
           "speed"
         ],
@@ -54949,21 +55126,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -55075,6 +55260,9 @@
             "title": "Timezone Used",
             "type": "string"
           },
+          "ephemeris": {
+            "$ref": "#/components/schemas/EphemerisInfo"
+          },
           "requested_divisions": {
             "items": {
               "type": "integer"
@@ -55120,21 +55308,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -56016,21 +56212,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -57427,21 +57631,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -59384,21 +59596,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -59610,21 +59830,29 @@
           },
           "month": {
             "description": "Month of birth (1-12)",
+            "maximum": 12.0,
+            "minimum": 1.0,
             "title": "Month",
             "type": "integer"
           },
           "day": {
             "description": "Day of birth (1-31)",
+            "maximum": 31.0,
+            "minimum": 1.0,
             "title": "Day",
             "type": "integer"
           },
           "hour": {
             "description": "Hour of birth (0-23)",
+            "maximum": 23.0,
+            "minimum": 0.0,
             "title": "Hour",
             "type": "integer"
           },
           "minute": {
             "description": "Minute of birth (0-59)",
+            "maximum": 59.0,
+            "minimum": 0.0,
             "title": "Minute",
             "type": "integer"
           },
@@ -62722,26 +62950,31 @@
         "operationId": "v1_horoscope_daily_bulk",
         "parameters": [
           {
+            "description": "YYYY-MM-DD or 'today'",
             "in": "query",
             "name": "date",
             "required": false,
             "schema": {
               "default": "today",
+              "description": "YYYY-MM-DD or 'today'",
               "title": "Date",
               "type": "string"
             }
           },
           {
+            "description": "Timezone (deprecated, use tz_str)",
             "in": "query",
             "name": "timezone",
             "required": false,
             "schema": {
               "default": "UTC",
+              "description": "Timezone (deprecated, use tz_str)",
               "title": "Timezone",
               "type": "string"
             }
           },
           {
+            "description": "Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO",
             "in": "query",
             "name": "tz_str",
             "required": false,
@@ -62754,17 +62987,45 @@
                   "type": "null"
                 }
               ],
+              "description": "Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO",
               "title": "Tz Str"
             }
           },
           {
+            "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
+              "title": "Lang"
+            }
+          },
+          {
+            "deprecated": true,
+            "description": "Deprecated alias for lang",
             "in": "query",
             "name": "locale",
             "required": false,
             "schema": {
-              "default": "en",
-              "title": "Locale",
-              "type": "string"
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Deprecated alias for lang",
+              "title": "Locale"
             }
           }
         ],
@@ -62931,7 +63192,7 @@
             }
           },
           {
-            "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+            "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
             "in": "query",
             "name": "lang",
             "required": false,
@@ -62944,7 +63205,7 @@
                   "type": "null"
                 }
               ],
-              "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+              "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
               "title": "Lang"
             }
           },
@@ -69381,7 +69642,7 @@
             }
           },
           {
-            "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+            "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
             "in": "query",
             "name": "lang",
             "required": false,
@@ -69394,7 +69655,7 @@
                   "type": "null"
                 }
               ],
-              "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+              "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
               "title": "Lang"
             }
           },
@@ -72430,7 +72691,7 @@
             }
           },
           {
-            "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+            "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
             "in": "query",
             "name": "lang",
             "required": false,
@@ -72443,7 +72704,7 @@
                   "type": "null"
                 }
               ],
-              "description": "Interpretation language. Supported: en, fr, it, hi. Default: en",
+              "description": "Interpretation language. Supported: en, fr, it, hi, ar. Default: en",
               "title": "Lang"
             }
           },
