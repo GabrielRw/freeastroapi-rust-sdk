@@ -149,15 +149,25 @@ pub struct GeoSearchV1Params {
 /// Query parameters for `GET /api/v1/horoscope/daily/bulk`.
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 pub struct HoroscopeDailyBulkParams {
+    /// YYYY-MM-DD or 'today'
+    ///
     /// Server default: `"today"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub date: Option<String>,
+    /// Timezone (deprecated, use tz_str)
+    ///
     /// Server default: `"UTC"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub timezone: Option<String>,
+    /// Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tz_str: Option<String>,
-    /// Server default: `"en"`.
+    /// Interpretation language. Supported: en, fr, it, hi, ar. Default: en
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lang: Option<String>,
+    /// Deprecated alias for lang
+    ///
+    /// Deprecated by the API.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub locale: Option<String>,
 }
@@ -180,7 +190,7 @@ pub struct HoroscopeDailySignV1Params {
     /// Timezone string (e.g. 'Europe/Paris' or 'AUTO'). Default: AUTO
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tz_str: Option<String>,
-    /// Interpretation language. Supported: en, fr, it, hi. Default: en
+    /// Interpretation language. Supported: en, fr, it, hi, ar. Default: en
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lang: Option<String>,
     /// Deprecated alias for lang
@@ -567,7 +577,7 @@ pub struct HoroscopeDailySignV2Params {
     pub date: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tz_str: Option<String>,
-    /// Interpretation language. Supported: en, fr, it, hi. Default: en
+    /// Interpretation language. Supported: en, fr, it, hi, ar. Default: en
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lang: Option<String>,
     /// Deprecated alias for lang
@@ -729,7 +739,7 @@ pub struct HoroscopeDailySignParams {
     /// Timezone string
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub tz_str: Option<String>,
-    /// Interpretation language. Supported: en, fr, it, hi. Default: en
+    /// Interpretation language. Supported: en, fr, it, hi, ar. Default: en
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lang: Option<String>,
     /// Deprecated alias for lang

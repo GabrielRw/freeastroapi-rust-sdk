@@ -4692,6 +4692,36 @@ impl std::fmt::Display for BodyTypes {
     }
 }
 
+/// date: calendar-date boundaries (default). datetime: exact boundary instants from the unrounded Moon and 365.25-day years, added as start_datetime/end_datetime in UTC (requires dasha_mode=classical).
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum BoundaryPrecision {
+    #[default]
+    #[serde(rename = "date")]
+    Date,
+    #[serde(rename = "datetime")]
+    Datetime,
+    /// A value this SDK version does not know about.
+    #[serde(untagged)]
+    Other(String),
+}
+
+impl BoundaryPrecision {
+    /// The wire value of this variant.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Date => "date",
+            Self::Datetime => "datetime",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for BoundaryPrecision {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
 pub enum BoundsSystem {
     #[default]
@@ -5647,6 +5677,8 @@ pub struct ChartMetadata {
     pub node_type: String,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub timezone_used: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeris: Option<EphemerisInfo>,
 }
 
 /// Render both natal and return charts, or only the solar return planets, houses, and angles.
@@ -7652,6 +7684,8 @@ pub struct DashaMetadata {
     pub node_type: String,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub timezone_used: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeris: Option<EphemerisInfo>,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub system: String,
     #[serde(deserialize_with = "crate::de::null_as_default")]
@@ -7809,6 +7843,11 @@ pub struct DashaRequestV2 {
     /// Server default: `"classical"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dasha_mode: Option<DashaMode>,
+    /// date: calendar-date boundaries (default). datetime: exact boundary instants from the unrounded Moon and 365.25-day years, added as start_datetime/end_datetime in UTC (requires dasha_mode=classical).
+    ///
+    /// Server default: `"date"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub boundary_precision: Option<BoundaryPrecision>,
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -8684,6 +8723,20 @@ pub struct EphemerisGridCell {
     pub motion_marker: Option<String>,
     pub entered_sign: bool,
     pub station: bool,
+}
+
+/// Ephemeris engine that computed a response (calculation provenance).
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EphemerisInfo {
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub provider: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub name: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub version: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub data: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -10331,6 +10384,8 @@ pub struct ExperimentalNatalChartRequest {
     /// Server default: `"svg"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub format: Option<String>,
+    /// Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
+    ///
     /// Server default: `"en"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lang: Option<String>,
@@ -10374,9 +10429,13 @@ pub struct ExperimentalNatalChartRequest {
     /// Server default: `true`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron: Option<bool>,
+    /// Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets\[\] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
+    ///
     /// Server default: `false`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron_invisible_door: Option<bool>,
+    /// Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets\[\] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
+    ///
     /// Server default: `false`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron_visible_door: Option<bool>,
@@ -10435,6 +10494,7 @@ pub struct ExperimentalNatalChartRequest {
     pub fixed_stars: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fixed_star_packs: Option<Vec<String>>,
+    /// Extra bodies and points to add to planets\[\], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub include_features: Option<Vec<String>>,
     /// Server default: `false`.
@@ -17548,6 +17608,8 @@ pub struct NatalChartRequest {
     /// Server default: `"svg"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub format: Option<String>,
+    /// Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
+    ///
     /// Server default: `"en"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lang: Option<String>,
@@ -17591,9 +17653,13 @@ pub struct NatalChartRequest {
     /// Server default: `true`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron: Option<bool>,
+    /// Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets\[\] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
+    ///
     /// Server default: `false`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron_invisible_door: Option<bool>,
+    /// Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets\[\] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
+    ///
     /// Server default: `false`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron_visible_door: Option<bool>,
@@ -17652,6 +17718,7 @@ pub struct NatalChartRequest {
     pub fixed_stars: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fixed_star_packs: Option<Vec<String>>,
+    /// Extra bodies and points to add to planets\[\], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub include_features: Option<Vec<String>>,
     /// Server default: `false`.
@@ -18063,6 +18130,8 @@ pub struct NatalInsightsRequest {
     /// Server default: `"svg"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub format: Option<String>,
+    /// Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
+    ///
     /// Server default: `"en"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lang: Option<String>,
@@ -18106,9 +18175,13 @@ pub struct NatalInsightsRequest {
     /// Server default: `true`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron: Option<bool>,
+    /// Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets\[\] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
+    ///
     /// Server default: `false`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron_invisible_door: Option<bool>,
+    /// Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets\[\] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
+    ///
     /// Server default: `false`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron_visible_door: Option<bool>,
@@ -18167,6 +18240,7 @@ pub struct NatalInsightsRequest {
     pub fixed_stars: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fixed_star_packs: Option<Vec<String>>,
+    /// Extra bodies and points to add to planets\[\], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub include_features: Option<Vec<String>>,
     /// Server default: `false`.
@@ -27992,6 +28066,8 @@ pub struct TransitInsightMeta {
     pub timeline_pass_count: i64,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub generated_fact_count: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeris: Option<EphemerisInfo>,
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -28220,6 +28296,8 @@ pub struct TransitSearchMeta {
     pub generated_at: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolved_time: Option<serde_json::Map<String, serde_json::Value>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeris: Option<EphemerisInfo>,
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -28445,6 +28523,11 @@ pub struct TransitTimelineIndexMeta {
     pub generated_at: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolved_time: Option<serde_json::Map<String, serde_json::Value>>,
+    /// Orbs applied to this response, in degrees: by_aspect (defaults merged with orb_settings), by_category and by_planet overrides, and resolution_order (first match wins).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub orb_policy: Option<serde_json::Map<String, serde_json::Value>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeris: Option<EphemerisInfo>,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub chart_id: String,
     #[serde(deserialize_with = "crate::de::null_as_default")]
@@ -28488,6 +28571,11 @@ pub struct TransitTimelineMeta {
     pub generated_at: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolved_time: Option<serde_json::Map<String, serde_json::Value>>,
+    /// Orbs applied to this response, in degrees: by_aspect (defaults merged with orb_settings), by_category and by_planet overrides, and resolution_order (first match wins).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub orb_policy: Option<serde_json::Map<String, serde_json::Value>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeris: Option<EphemerisInfo>,
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -28764,8 +28852,8 @@ pub struct TransitsCalculateTransitPlanet {
     pub pos: f64,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub abs_pos: f64,
-    #[serde(deserialize_with = "crate::de::null_as_default")]
-    pub house: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub house: Option<i64>,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub retrograde: bool,
     #[serde(deserialize_with = "crate::de::null_as_default")]
@@ -29060,6 +29148,8 @@ pub struct VargasMetadata {
     pub node_type: String,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub timezone_used: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeris: Option<EphemerisInfo>,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub requested_divisions: Vec<i64>,
     #[serde(deserialize_with = "crate::de::null_as_default")]
