@@ -466,7 +466,7 @@ async fn v1_vedic_batch() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v1_vedic_calculate() {
     let body: types::VedicChartRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v1_vedic_calculate", |client| {
         let body = body.clone();
@@ -479,7 +479,7 @@ async fn v1_vedic_calculate() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v1_vedic_chart() {
     let body: types::BaseChartRequestV1 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v1_vedic_chart", |client| {
         let body = body.clone();
@@ -503,7 +503,7 @@ async fn v1_vedic_compatibility() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v1_vedic_dasha() {
     let body: types::DashaRequestV1 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v1_vedic_dasha", |client| {
         let body = body.clone();
@@ -516,7 +516,7 @@ async fn v1_vedic_dasha() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v1_vedic_dasha_insights() {
     let body: types::DashaRequestV1 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v1_vedic_dasha_insights", |client| {
         let body = body.clone();
@@ -528,7 +528,7 @@ async fn v1_vedic_dasha_insights() {
 #[tokio::test]
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v1_vedic_gochar_timeline() {
-    let body: types::VedicGocharTimelineRequest = serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#).unwrap();
+    let body: types::VedicGocharTimelineRequest = serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#).unwrap();
     contract("v1_vedic_gochar_timeline", |client| {
         let body = body.clone();
         async move { client.vedic().gochar().timeline_v1(&body).await }
@@ -539,7 +539,7 @@ async fn v1_vedic_gochar_timeline() {
 #[tokio::test]
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v1_vedic_gochar_timeline_insights() {
-    let body: types::VedicGocharTimelineRequest = serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#).unwrap();
+    let body: types::VedicGocharTimelineRequest = serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#).unwrap();
     contract("v1_vedic_gochar_timeline_insights", |client| {
         let body = body.clone();
         async move { client.vedic().gochar().timeline_insights_v1(&body).await }
@@ -550,7 +550,7 @@ async fn v1_vedic_gochar_timeline_insights() {
 #[tokio::test]
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v1_vedic_match() {
-    let body: types::MatchRequest = serde_json::from_str(r#"{"p1": {"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}, "p2": {"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}}"#).unwrap();
+    let body: types::MatchRequest = serde_json::from_str(r#"{"p1": {"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}, "p2": {"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}}"#).unwrap();
     contract("v1_vedic_match", |client| {
         let body = body.clone();
         async move { client.vedic().match_v1(&body).await }
@@ -574,7 +574,7 @@ async fn v1_vedic_panchang() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v1_vedic_strength() {
     let body: types::BaseChartRequestV1 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v1_vedic_strength", |client| {
         let body = body.clone();
@@ -586,7 +586,7 @@ async fn v1_vedic_strength() {
 #[tokio::test]
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v1_vedic_transits_insights() {
-    let body: types::VedicTransitInsightsRequest = serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "transit_day": 1, "transit_month": 1, "transit_year": 1, "year": 1}"#).unwrap();
+    let body: types::VedicTransitInsightsRequest = serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "transit_day": 1, "transit_month": 1, "transit_year": 1, "year": 1}"#).unwrap();
     contract("v1_vedic_transits_insights", |client| {
         let body = body.clone();
         async move { client.vedic().transits().insights(&body).await }
@@ -598,7 +598,7 @@ async fn v1_vedic_transits_insights() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v1_vedic_vargas() {
     let body: types::VargaRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v1_vedic_vargas", |client| {
         let body = body.clone();
@@ -611,7 +611,7 @@ async fn v1_vedic_vargas() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v1_vedic_yogas() {
     let body: types::BaseChartRequestV1 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v1_vedic_yogas", |client| {
         let body = body.clone();
@@ -1414,7 +1414,7 @@ async fn v2_horoscope_daily_sign() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v2_vedic_calculate() {
     let body: types::CalculateRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v2_vedic_calculate", |client| {
         let body = body.clone();
@@ -1427,7 +1427,7 @@ async fn v2_vedic_calculate() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v2_vedic_chart() {
     let body: types::ChartRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v2_vedic_chart", |client| {
         let body = body.clone();
@@ -1462,7 +1462,7 @@ async fn v2_vedic_compatibility() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v2_vedic_dasha() {
     let body: types::DashaRequestV2 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v2_vedic_dasha", |client| {
         let body = body.clone();
@@ -1475,7 +1475,7 @@ async fn v2_vedic_dasha() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v2_vedic_dasha_insights() {
     let body: types::DashaRequestV2 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v2_vedic_dasha_insights", |client| {
         let body = body.clone();
@@ -1487,7 +1487,7 @@ async fn v2_vedic_dasha_insights() {
 #[tokio::test]
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v2_vedic_gochar_timeline() {
-    let body: types::GocharTimelineRequest = serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#).unwrap();
+    let body: types::GocharTimelineRequest = serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#).unwrap();
     contract("v2_vedic_gochar_timeline", |client| {
         let body = body.clone();
         async move { client.vedic().gochar().timeline(&body).await }
@@ -1498,7 +1498,7 @@ async fn v2_vedic_gochar_timeline() {
 #[tokio::test]
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v2_vedic_gochar_timeline_insights() {
-    let body: types::GocharTimelineRequest = serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#).unwrap();
+    let body: types::GocharTimelineRequest = serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "range_end": "x", "range_start": "x", "year": 1}"#).unwrap();
     contract("v2_vedic_gochar_timeline_insights", |client| {
         let body = body.clone();
         async move { client.vedic().gochar().timeline_insights(&body).await }
@@ -1521,7 +1521,7 @@ async fn v2_vedic_horoscope_daily_bulk() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v2_vedic_horoscope_daily_personal() {
     let body: types::DailyVedicHoroscopeRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v2_vedic_horoscope_daily_personal", |client| {
         let body = body.clone();
@@ -1546,7 +1546,7 @@ async fn v2_vedic_horoscope_daily_sign() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v2_vedic_kp() {
     let body: types::KPChartRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v2_vedic_kp", |client| {
         let body = body.clone();
@@ -1559,7 +1559,7 @@ async fn v2_vedic_kp() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v2_vedic_kp_render() {
     let body: types::KPChartRenderRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v2_vedic_kp_render", |client| {
         let body = body.clone();
@@ -1571,7 +1571,7 @@ async fn v2_vedic_kp_render() {
 #[tokio::test]
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v2_vedic_match() {
-    let body: types::MatchV2Request = serde_json::from_str(r#"{"person1": {"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}, "person2": {"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}}"#).unwrap();
+    let body: types::MatchV2Request = serde_json::from_str(r#"{"person1": {"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}, "person2": {"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}}"#).unwrap();
     contract("v2_vedic_match", |client| {
         let body = body.clone();
         async move { client.vedic().r#match(&body).await }
@@ -1582,7 +1582,7 @@ async fn v2_vedic_match() {
 #[tokio::test]
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v2_vedic_muhurat_personalized_search() {
-    let body: types::VedicMuhuratPersonalizedSearchRequest = serde_json::from_str(r#"{"end_date": "2026-01-15", "start_date": "2026-01-15", "subject": {"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}}"#).unwrap();
+    let body: types::VedicMuhuratPersonalizedSearchRequest = serde_json::from_str(r#"{"end_date": "2026-01-15", "start_date": "2026-01-15", "subject": {"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}}"#).unwrap();
     contract("v2_vedic_muhurat_personalized_search", |client| {
         let body = body.clone();
         async move { client.vedic().muhurat().personalized_search(&body).await }
@@ -1606,7 +1606,7 @@ async fn v2_vedic_muhurat_search() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v2_vedic_panchang() {
     let body: types::PanchangRequestV2 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v2_vedic_panchang", |client| {
         let body = body.clone();
@@ -1630,7 +1630,7 @@ async fn v2_vedic_qa() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v2_vedic_strength() {
     let body: types::BaseChartRequestV2 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v2_vedic_strength", |client| {
         let body = body.clone();
@@ -1643,7 +1643,7 @@ async fn v2_vedic_strength() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v2_vedic_vargas() {
     let body: types::VargasRequest =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v2_vedic_vargas", |client| {
         let body = body.clone();
@@ -1656,7 +1656,7 @@ async fn v2_vedic_vargas() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v2_vedic_visual_chart() {
     let body: types::VedicVisualChartRequest = serde_json::from_str(
-        r#"{"day": 1, "divisions": [1], "hour": 1, "minute": 1, "month": 1, "year": 1}"#,
+        r#"{"day": 1, "divisions": [1], "hour": 0, "minute": 0, "month": 1, "year": 1}"#,
     )
     .unwrap();
     contract("v2_vedic_visual_chart", |client| {
@@ -1670,7 +1670,7 @@ async fn v2_vedic_visual_chart() {
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v2_vedic_yogas() {
     let body: types::BaseChartRequestV2 =
-        serde_json::from_str(r#"{"day": 1, "hour": 1, "minute": 1, "month": 1, "year": 1}"#)
+        serde_json::from_str(r#"{"day": 1, "hour": 0, "minute": 0, "month": 1, "year": 1}"#)
             .unwrap();
     contract("v2_vedic_yogas", |client| {
         let body = body.clone();
