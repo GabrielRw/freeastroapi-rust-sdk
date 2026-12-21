@@ -814,6 +814,36 @@ impl std::fmt::Display for ArchetypeInterpretationKind {
     }
 }
 
+/// Where the number places the Ascendant inside its KP sub: 'start' (traditional 249 tables and most KP software) or 'mid' (middle of the sub, used by some software).
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum AscendantPoint {
+    #[default]
+    #[serde(rename = "start")]
+    Start,
+    #[serde(rename = "mid")]
+    Mid,
+    /// A value this SDK version does not know about.
+    #[serde(untagged)]
+    Other(String),
+}
+
+impl AscendantPoint {
+    /// The wire value of this variant.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Start => "start",
+            Self::Mid => "mid",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for AscendantPoint {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[serde(default)]
 pub struct AshtakavargaV2Response {
@@ -2519,6 +2549,11 @@ pub struct BaseChartRequestV1 {
     pub hour: i64,
     /// Minute of birth (0-59)
     pub minute: i64,
+    /// Second of birth (0-59)
+    ///
+    /// Server default: `0`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub second: Option<i64>,
     /// City name (optional)
     ///
     /// Server default: `""`.
@@ -4692,6 +4727,36 @@ impl std::fmt::Display for BodyTypes {
     }
 }
 
+/// date: calendar-date boundaries (default). datetime: exact boundary instants from the unrounded Moon and 365.25-day years, added as start_datetime/end_datetime in UTC (requires dasha_mode=classical).
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum BoundaryPrecision {
+    #[default]
+    #[serde(rename = "date")]
+    Date,
+    #[serde(rename = "datetime")]
+    Datetime,
+    /// A value this SDK version does not know about.
+    #[serde(untagged)]
+    Other(String),
+}
+
+impl BoundaryPrecision {
+    /// The wire value of this variant.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Date => "date",
+            Self::Datetime => "datetime",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for BoundaryPrecision {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
 pub enum BoundsSystem {
     #[default]
@@ -5647,6 +5712,8 @@ pub struct ChartMetadata {
     pub node_type: String,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub timezone_used: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeris: Option<EphemerisInfo>,
 }
 
 /// Render both natal and return charts, or only the solar return planets, houses, and angles.
@@ -7652,6 +7719,8 @@ pub struct DashaMetadata {
     pub node_type: String,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub timezone_used: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeris: Option<EphemerisInfo>,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub system: String,
     #[serde(deserialize_with = "crate::de::null_as_default")]
@@ -7705,6 +7774,11 @@ pub struct DashaRequestV1 {
     pub hour: i64,
     /// Minute of birth (0-59)
     pub minute: i64,
+    /// Second of birth (0-59)
+    ///
+    /// Server default: `0`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub second: Option<i64>,
     /// City name (optional)
     ///
     /// Server default: `""`.
@@ -7809,6 +7883,11 @@ pub struct DashaRequestV2 {
     /// Server default: `"classical"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dasha_mode: Option<DashaMode>,
+    /// date: calendar-date boundaries (default). datetime: exact boundary instants from the unrounded Moon and 365.25-day years, added as start_datetime/end_datetime in UTC (requires dasha_mode=classical).
+    ///
+    /// Server default: `"date"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub boundary_precision: Option<BoundaryPrecision>,
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -8684,6 +8763,20 @@ pub struct EphemerisGridCell {
     pub motion_marker: Option<String>,
     pub entered_sign: bool,
     pub station: bool,
+}
+
+/// Ephemeris engine that computed a response (calculation provenance).
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct EphemerisInfo {
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub provider: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub name: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub version: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub data: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -10331,6 +10424,8 @@ pub struct ExperimentalNatalChartRequest {
     /// Server default: `"svg"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub format: Option<String>,
+    /// Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
+    ///
     /// Server default: `"en"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lang: Option<String>,
@@ -10374,9 +10469,13 @@ pub struct ExperimentalNatalChartRequest {
     /// Server default: `true`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron: Option<bool>,
+    /// Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets\[\] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
+    ///
     /// Server default: `false`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron_invisible_door: Option<bool>,
+    /// Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets\[\] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
+    ///
     /// Server default: `false`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron_visible_door: Option<bool>,
@@ -10435,6 +10534,7 @@ pub struct ExperimentalNatalChartRequest {
     pub fixed_stars: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fixed_star_packs: Option<Vec<String>>,
+    /// Extra bodies and points to add to planets\[\], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub include_features: Option<Vec<String>>,
     /// Server default: `false`.
@@ -14100,6 +14200,271 @@ pub struct KPDashaTimelinePeriod {
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
 #[serde(default)]
+pub struct KPHoraryDivision {
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub number: i64,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub start_degree: f64,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub end_degree: f64,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub span_degrees: f64,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub sign: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub sign_id: i64,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub start_degree_in_sign: f64,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub start_dms: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub sign_lord: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub nakshatra: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub nakshatra_id: i64,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub star_lord: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub sub_lord: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub split_at_sign_boundary: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct KPHoraryInfo {
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub number: i64,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub division: KPHoraryDivision,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub ascendant_point: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub ascendant_policy: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub ascendant_degree: f64,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub cusp_method: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct KPHoraryMetadata {
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub endpoint_version: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub ruleset_version: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub calculation_engine: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub planet_position_policy: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub ayanamsha: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub house_system: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub house_code: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub node_type: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub timezone_used: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub julian_day_ut: f64,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub subdivision_basis: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub subdivision_boundary_policy: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub significator_policy: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub node_policy: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub horary_ascendant_policy: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub horary_solver: KPHorarySolver,
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct KPHoraryRequest {
+    /// Year the question was asked (0-2399; 0 = 1 BCE)
+    pub year: i64,
+    /// Month the question was asked (1-12)
+    pub month: i64,
+    /// Day the question was asked (1-31)
+    pub day: i64,
+    /// Hour the question was asked (0-23)
+    pub hour: i64,
+    /// Minute the question was asked (0-59)
+    pub minute: i64,
+    /// Second the question was asked (0-59)
+    ///
+    /// Server default: `0`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub second: Option<i64>,
+    /// Place where the question was asked (optional if lat/lng are given)
+    ///
+    /// Server default: `""`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub city: Option<String>,
+    /// Latitude
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lat: Option<f64>,
+    /// Longitude
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lng: Option<f64>,
+    /// Timezone: AUTO, LMT, or standard (e.g. Europe/Berlin)
+    ///
+    /// Server default: `"AUTO"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tz_str: Option<String>,
+    /// KP endpoint invariant. Uses the Krishnamurti (KP) ayanamsha.
+    ///
+    /// Server default: `"kp"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ayanamsha: Option<KPHoraryRequestAyanamsha>,
+    /// KP endpoint invariant. Uses sidereal Placidus house cusps, computed for the horary Ascendant at the question latitude. Unavailable beyond about 66 degrees latitude.
+    ///
+    /// Server default: `"placidus"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub house_system: Option<KPHoraryRequestHouseSystem>,
+    /// Node type (mean/true)
+    ///
+    /// Server default: `"mean"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub node_type: Option<String>,
+    /// Date used to mark the active dasha periods. Defaults to the local date of the question.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reference_date: Option<String>,
+    /// KP horary number chosen by the querent (1-249). It fixes the Ascendant at the start degree of the matching KP sub; see GET /api/v2/vedic/kp/horary/table.
+    pub horary_number: i64,
+    /// Vimshottari depth from the question-moment Moon: 1=Maha, 2=+Antar, 3=+Pratyantar.
+    ///
+    /// Server default: `3`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub dasha_levels: Option<i64>,
+    /// Where the number places the Ascendant inside its KP sub: 'start' (traditional 249 tables and most KP software) or 'mid' (middle of the sub, used by some software).
+    ///
+    /// Server default: `"start"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ascendant_point: Option<AscendantPoint>,
+}
+
+/// KP endpoint invariant. Uses the Krishnamurti (KP) ayanamsha.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum KPHoraryRequestAyanamsha {
+    #[default]
+    #[serde(rename = "kp")]
+    Kp,
+    /// A value this SDK version does not know about.
+    #[serde(untagged)]
+    Other(String),
+}
+
+impl KPHoraryRequestAyanamsha {
+    /// The wire value of this variant.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Kp => "kp",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for KPHoraryRequestAyanamsha {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+/// KP endpoint invariant. Uses sidereal Placidus house cusps, computed for the horary Ascendant at the question latitude. Unavailable beyond about 66 degrees latitude.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum KPHoraryRequestHouseSystem {
+    #[default]
+    #[serde(rename = "placidus")]
+    Placidus,
+    /// A value this SDK version does not know about.
+    #[serde(untagged)]
+    Other(String),
+}
+
+impl KPHoraryRequestHouseSystem {
+    /// The wire value of this variant.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Placidus => "placidus",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for KPHoraryRequestHouseSystem {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct KPHoraryResponse {
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub system: KPSystem,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub horary: KPHoraryInfo,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub question: KPBirthContext,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub ayanamsha: KPAyanamsha,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub angles: KPAngles,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub ascendant: KPAscendant,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub planets: Vec<KPPlanet>,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub cusps: Vec<KPCusp>,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub cuspal_sub_lord_table: Vec<KPCuspalSubLordRow>,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub planet_significators: Vec<KPPlanetSignificator>,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub house_significators: Vec<KPHouseSignificator>,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub ruling_planets: KPRulingPlanets,
+    /// Vimshottari dasha from the Moon at the question moment. It keeps the /kp dasha shape, so birth_balance is the balance running at the question moment.
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub dasha: KPDashaResponse,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub metadata: KPHoraryMetadata,
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct KPHorarySolver {
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub true_obliquity_degrees: f64,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub true_ayanamsha_degrees: f64,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub tropical_ascendant_degrees: f64,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub ascendant_residual_arcseconds: f64,
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
+pub struct KPHoraryTableResponse {
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub count: i64,
+    /// Ascendant placement used when a horary request omits ascendant_point.
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub default_ascendant_point: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub divisions: Vec<KPHoraryDivision>,
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+#[serde(default)]
 pub struct KPHouseSignificator {
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub house: i64,
@@ -14257,6 +14622,9 @@ pub struct KPRulingPlanets {
     pub timezone_used: String,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub day_lord: String,
+    /// Local sunrise that opened the Vedic day used for day_lord. Omitted when the Sun did not rise (polar night or midnight sun) and the civil weekday was used instead.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub day_start: Option<String>,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub ascendant: KPRulingPoint,
     #[serde(deserialize_with = "crate::de::null_as_default")]
@@ -17548,6 +17916,8 @@ pub struct NatalChartRequest {
     /// Server default: `"svg"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub format: Option<String>,
+    /// Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
+    ///
     /// Server default: `"en"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lang: Option<String>,
@@ -17591,9 +17961,13 @@ pub struct NatalChartRequest {
     /// Server default: `true`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron: Option<bool>,
+    /// Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets\[\] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
+    ///
     /// Server default: `false`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron_invisible_door: Option<bool>,
+    /// Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets\[\] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
+    ///
     /// Server default: `false`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron_visible_door: Option<bool>,
@@ -17652,6 +18026,7 @@ pub struct NatalChartRequest {
     pub fixed_stars: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fixed_star_packs: Option<Vec<String>>,
+    /// Extra bodies and points to add to planets\[\], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub include_features: Option<Vec<String>>,
     /// Server default: `false`.
@@ -18063,6 +18438,8 @@ pub struct NatalInsightsRequest {
     /// Server default: `"svg"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub format: Option<String>,
+    /// Label language for chart data (planet, sign, aspect, house and angle names): en, tr, fr, es, ru, vi, pt or ar. Regional forms such as 'ar-SA' are accepted. Also sets the interpretation language (translated interpretations require style='improved').
+    ///
     /// Server default: `"en"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub lang: Option<String>,
@@ -18106,9 +18483,13 @@ pub struct NatalInsightsRequest {
     /// Server default: `true`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron: Option<bool>,
+    /// Include Chiron's Invisible Door (PI, Castanier's porte invisible): the directed zodiacal midpoint from Uranus to Saturn, Uranus + ((Saturn - Uranus) mod 360) / 2. Returned in planets\[\] with id 'chiron_invisible_door' and used in aspects. Also accepted in include_features as 'pi'.
+    ///
     /// Server default: `false`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron_invisible_door: Option<bool>,
+    /// Include Chiron's Visible Door (PV, Castanier's porte visible): the point opposite the Invisible Door (PI + 180 degrees). Returned in planets\[\] with id 'chiron_visible_door' and used in aspects. Also accepted in include_features as 'pv'.
+    ///
     /// Server default: `false`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub chiron_visible_door: Option<bool>,
@@ -18167,6 +18548,7 @@ pub struct NatalInsightsRequest {
     pub fixed_stars: Option<Vec<String>>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub fixed_star_packs: Option<Vec<String>>,
+    /// Extra bodies and points to add to planets\[\], as an alternative to the boolean flags. Accepts: lilith, true_lilith, chiron, true_node, mean_node, pholus, ceres, pallas, juno, vesta; Chiron's Doors chiron_invisible_door (alias 'pi') and chiron_visible_door (alias 'pv'); Hamburg/Uranian hypotheticals cupido, hades, zeus, kronos, apollon, admetos, vulkanus, poseidon; and the time-dependent points ascendant, mc, vertex, part_of_fortune, which require time_known=true.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub include_features: Option<Vec<String>>,
     /// Server default: `false`.
@@ -19310,6 +19692,9 @@ pub struct PanchangRequestV1 {
     /// Server default: `0`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub minute: Option<i64>,
+    /// Server default: `0`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub second: Option<i64>,
     /// Server default: `""`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub city: Option<String>,
@@ -27992,6 +28377,8 @@ pub struct TransitInsightMeta {
     pub timeline_pass_count: i64,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub generated_fact_count: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeris: Option<EphemerisInfo>,
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -28220,6 +28607,8 @@ pub struct TransitSearchMeta {
     pub generated_at: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolved_time: Option<serde_json::Map<String, serde_json::Value>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeris: Option<EphemerisInfo>,
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -28445,6 +28834,11 @@ pub struct TransitTimelineIndexMeta {
     pub generated_at: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolved_time: Option<serde_json::Map<String, serde_json::Value>>,
+    /// Orbs applied to this response, in degrees: by_aspect (defaults merged with orb_settings), by_category and by_planet overrides, and resolution_order (first match wins).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub orb_policy: Option<serde_json::Map<String, serde_json::Value>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeris: Option<EphemerisInfo>,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub chart_id: String,
     #[serde(deserialize_with = "crate::de::null_as_default")]
@@ -28488,6 +28882,11 @@ pub struct TransitTimelineMeta {
     pub generated_at: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolved_time: Option<serde_json::Map<String, serde_json::Value>>,
+    /// Orbs applied to this response, in degrees: by_aspect (defaults merged with orb_settings), by_category and by_planet overrides, and resolution_order (first match wins).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub orb_policy: Option<serde_json::Map<String, serde_json::Value>>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeris: Option<EphemerisInfo>,
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -28764,8 +29163,8 @@ pub struct TransitsCalculateTransitPlanet {
     pub pos: f64,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub abs_pos: f64,
-    #[serde(deserialize_with = "crate::de::null_as_default")]
-    pub house: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub house: Option<i64>,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub retrograde: bool,
     #[serde(deserialize_with = "crate::de::null_as_default")]
@@ -29007,6 +29406,11 @@ pub struct VargaRequest {
     pub hour: i64,
     /// Minute of birth (0-59)
     pub minute: i64,
+    /// Second of birth (0-59)
+    ///
+    /// Server default: `0`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub second: Option<i64>,
     /// City name (optional)
     ///
     /// Server default: `""`.
@@ -29060,6 +29464,8 @@ pub struct VargasMetadata {
     pub node_type: String,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub timezone_used: String,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ephemeris: Option<EphemerisInfo>,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub requested_divisions: Vec<i64>,
     #[serde(deserialize_with = "crate::de::null_as_default")]
@@ -29515,6 +29921,11 @@ pub struct VedicChartRequest {
     pub hour: i64,
     /// Minute of birth (0-59)
     pub minute: i64,
+    /// Second of birth (0-59)
+    ///
+    /// Server default: `0`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub second: Option<i64>,
     /// City name (optional)
     ///
     /// Server default: `""`.
@@ -30093,6 +30504,11 @@ pub struct VedicGocharTimelineRequest {
     pub hour: i64,
     /// Minute of birth (0-59)
     pub minute: i64,
+    /// Second of birth (0-59)
+    ///
+    /// Server default: `0`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub second: Option<i64>,
     /// City name (optional)
     ///
     /// Server default: `""`.
@@ -30958,6 +31374,11 @@ pub struct VedicTransitInsightsRequest {
     pub hour: i64,
     /// Minute of birth (0-59)
     pub minute: i64,
+    /// Second of birth (0-59)
+    ///
+    /// Server default: `0`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub second: Option<i64>,
     /// City name (optional)
     ///
     /// Server default: `""`.

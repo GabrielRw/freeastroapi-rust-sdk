@@ -1587,6 +1587,45 @@ impl<'a> Vedic<'a> {
         self.client.send_json(request).await
     }
 
+    /// Get KP Horary Chart from a 1-249 Number (v2)
+    ///
+    /// Return a Krishnamurti Paddhati horary (Prashna) chart.
+    ///
+    /// The querent's number (1-249) fixes the Ascendant at the start of the
+    /// matching KP sub. The other cusps are sidereal Placidus for the ARMC that
+    /// raises that Ascendant at the question's latitude. Planets, significators,
+    /// ruling planets and dasha are calculated for the moment and place of the
+    /// question.
+    ///
+    /// `POST /api/v2/vedic/kp/horary` (operation `v2_vedic_kp_horary`).
+    pub async fn kp_horary(
+        &self,
+        body: &types::KPHoraryRequest,
+    ) -> Result<types::KPHoraryResponse> {
+        let request = RequestSpec::operation(
+            "v2_vedic_kp_horary",
+            Method::POST,
+            "/api/v2/vedic/kp/horary",
+        )
+        .json(body)?;
+        self.client.send_json(request).await
+    }
+
+    /// List the 249 KP Horary Numbers (v2)
+    ///
+    /// Return the 249 KP horary divisions: 243 subs, with the six subs that
+    /// straddle a sign boundary split in two.
+    ///
+    /// `GET /api/v2/vedic/kp/horary/table` (operation `v2_vedic_kp_horary_table`).
+    pub async fn kp_horary_table(&self) -> Result<types::KPHoraryTableResponse> {
+        let request = RequestSpec::operation(
+            "v2_vedic_kp_horary_table",
+            Method::GET,
+            "/api/v2/vedic/kp/horary/table",
+        );
+        self.client.send_json(request).await
+    }
+
     /// Render KP Chart and Tables (v2)
     ///
     /// Render the same complete KP calculation as an accessible SVG or PNG.
