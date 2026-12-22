@@ -804,6 +804,20 @@ pub static OPERATIONS: &[OperationInfo] = &[
         deprecated: false,
     },
     OperationInfo {
+        operation_id: "v2_vedic_kp_horary",
+        method: "POST",
+        path: "/api/v2/vedic/kp/horary",
+        accessor: &["vedic", "kp_horary"],
+        deprecated: false,
+    },
+    OperationInfo {
+        operation_id: "v2_vedic_kp_horary_table",
+        method: "GET",
+        path: "/api/v2/vedic/kp/horary/table",
+        accessor: &["vedic", "kp_horary_table"],
+        deprecated: false,
+    },
+    OperationInfo {
         operation_id: "v2_vedic_kp_render",
         method: "POST",
         path: "/api/v2/vedic/kp/render",
