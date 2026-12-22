@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.2.0
+
+- Sync with the production API (144 operations, 983 schemas).
+- Add KP horary: `vedic().kp_horary` (chart from a 1-249 number) and `vedic().kp_horary_table` (the 249 divisions).
+- **Type change:** `house` in `v1_transits_calculate` transit planets is now `Option<i64>` (was `i64`), as the API can return `null`.
+- Add `second` to most Vedic v1 requests and `boundary_precision` to the Vedic v2 dasha requests.
+- Add `ephemeris` to western transit and Vedic v2 metadata, `orb_policy` to transit timeline metadata and `day_start` to the KP ruling planets.
+- Add `lang` to the bulk daily horoscope; `locale` is now a deprecated alias.
+
 ## 0.1.0
 
 - First release: an async client (`reqwest` + `serde`) with a typed method for each of the 142
