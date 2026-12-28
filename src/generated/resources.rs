@@ -64,6 +64,28 @@ impl<'a> Chinese<'a> {
         self.client.send_json(request).await
     }
 
+    /// Render BaZi Chart (SVG/PNG)
+    ///
+    /// Draw the Four Pillars table (ten gods, stems, branches, hidden stems) and the luck pillars.
+    ///
+    /// Labels are available in English, Simplified Chinese and Traditional Chinese. When `hour` is
+    /// omitted the hour pillar stays blank and the luck start is approximate. If a solar term falls on that birth date, the pillars that
+    /// depend on the hour stay blank too.
+    ///
+    /// `POST /api/v1/chinese/bazi/chart` (operation `v1_chinese_bazi_chart`).
+    ///
+    /// Returns the raw body; use [`Binary::text`] for SVG output.
+    pub async fn bazi_chart(&self, body: &types::BaziChartRenderRequest) -> Result<Binary> {
+        let request = RequestSpec::operation(
+            "v1_chinese_bazi_chart",
+            Method::POST,
+            "/api/v1/chinese/bazi/chart",
+        )
+        .json(body)?
+        .accept("image/png, image/svg+xml, application/json");
+        self.client.send_binary(request).await
+    }
+
     /// Get Bazi Interaction & Star Dictionary
     ///
     /// Get the full mapping of Integer IDs to Interaction/Star definitions.

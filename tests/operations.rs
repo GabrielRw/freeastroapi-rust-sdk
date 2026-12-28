@@ -47,6 +47,27 @@ async fn v1_chinese_bazi() {
 }
 
 #[tokio::test]
+async fn v1_chinese_bazi_chart() {
+    let (server, client) = setup().await;
+    Mock::given(method("POST"))
+        .and(path("/api/v1/chinese/bazi/chart"))
+        .and(loose_json(r#"{"day": 1, "month": 1, "year": 1}"#))
+        .respond_with(raw_response(200, "image/png", b"\x89PNG\x0d\x0a\x1a\x0a"))
+        .expect(1)
+        .mount(&server)
+        .await;
+    let body: types::BaziChartRenderRequest =
+        serde_json::from_str(r#"{"day": 1, "month": 1, "year": 1}"#)
+            .expect("sample request decodes");
+    let result = client
+        .chinese()
+        .bazi_chart(&body)
+        .await
+        .expect("call succeeds");
+    assert_eq!(result.content_type.as_deref(), Some("image/png"));
+}
+
+#[tokio::test]
 async fn v1_chinese_bazi_dictionary() {
     let (server, client) = setup().await;
     Mock::given(method("GET"))

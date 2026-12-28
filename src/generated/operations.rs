@@ -19,6 +19,13 @@ pub static OPERATIONS: &[OperationInfo] = &[
         deprecated: false,
     },
     OperationInfo {
+        operation_id: "v1_chinese_bazi_chart",
+        method: "POST",
+        path: "/api/v1/chinese/bazi/chart",
+        accessor: &["chinese", "bazi_chart"],
+        deprecated: false,
+    },
+    OperationInfo {
         operation_id: "v1_chinese_bazi_dictionary",
         method: "GET",
         path: "/api/v1/chinese/bazi/dictionary",
