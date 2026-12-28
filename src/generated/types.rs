@@ -2662,6 +2662,12 @@ pub struct BaziChartAstroDebug {
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub equation_of_time_minutes: f64,
     #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub birth_instant_utc: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub solar_term_reference_time: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
+    pub solar_terms_timezone: String,
+    #[serde(deserialize_with = "crate::de::null_as_default")]
     pub solar_terms: std::collections::BTreeMap<String, String>,
 }
 
@@ -2865,6 +2871,10 @@ pub struct BaziChartInteractionTransformEvidence {
 pub struct BaziChartLuckCycle {
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub start_age_years: i64,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_age_months: Option<i64>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_age_days: Option<i64>,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub is_forward: bool,
     #[serde(deserialize_with = "crate::de::null_as_default")]
@@ -3016,6 +3026,233 @@ pub struct BaziChartProfessionalProfessionalDebug {
     pub structure_rationale: String,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub xi_ji_method: String,
+}
+
+#[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
+pub struct BaziChartRenderRequest {
+    pub year: i64,
+    pub month: i64,
+    pub day: i64,
+    /// Birth hour. Omit it when the birth time is unknown: the hour pillar is then left blank instead of being calculated from an assumed time.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub hour: Option<i64>,
+    /// Birth minute. Requires hour; defaults to 0.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub minute: Option<i64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lat: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lng: Option<f64>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub city: Option<String>,
+    /// Server default: `"AUTO"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub tz_str: Option<String>,
+    /// Server default: `"M"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub sex: Option<Sex>,
+    /// Server default: `"civil"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub time_standard: Option<TimeStandard>,
+    /// Server default: `"gregorian"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub calendar: Option<BaziChartRenderRequestCalendar>,
+    /// Label language. Stems and branches are always drawn in Chinese. Aliases: zh, zh-CN, zh-SG (zh-Hans); zh-TW, zh-HK, zh-MO (zh-Hant).
+    ///
+    /// Server default: `"en"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub lang: Option<BaziChartRenderRequestLang>,
+    /// Rendered output format.
+    ///
+    /// Server default: `"svg"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub format: Option<BaziChartRenderRequestFormat>,
+    /// Render the whole chart, only the four pillars, or only the luck pillars.
+    ///
+    /// Server default: `"full"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub view: Option<BaziChartRenderRequestView>,
+    /// Server default: `"light"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub theme: Option<Theme>,
+    /// Colour stems and branches by element. Off by default (monochrome).
+    ///
+    /// Server default: `false`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub color: Option<bool>,
+    /// rtl is the traditional order with the year pillar on the right; ltr puts it on the left.
+    ///
+    /// Server default: `"rtl"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub column_order: Option<ColumnOrder>,
+    /// mobile is a narrower table with larger text, made for phone screens.
+    ///
+    /// Server default: `"desktop"`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub layout: Option<BaziChartRenderRequestLayout>,
+    /// Image width in pixels: 960 for desktop and 390 for mobile by default. The height follows.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub width: Option<i64>,
+    /// Raster scale used only when format is png.
+    ///
+    /// Server default: `2.0`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub png_quality_scale: Option<f64>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum BaziChartRenderRequestCalendar {
+    #[default]
+    #[serde(rename = "gregorian")]
+    Gregorian,
+    #[serde(rename = "julian")]
+    Julian,
+    /// A value this SDK version does not know about.
+    #[serde(untagged)]
+    Other(String),
+}
+
+impl BaziChartRenderRequestCalendar {
+    /// The wire value of this variant.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Gregorian => "gregorian",
+            Self::Julian => "julian",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for BaziChartRenderRequestCalendar {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+/// Rendered output format.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum BaziChartRenderRequestFormat {
+    #[default]
+    #[serde(rename = "svg")]
+    Svg,
+    #[serde(rename = "png")]
+    Png,
+    /// A value this SDK version does not know about.
+    #[serde(untagged)]
+    Other(String),
+}
+
+impl BaziChartRenderRequestFormat {
+    /// The wire value of this variant.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Svg => "svg",
+            Self::Png => "png",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for BaziChartRenderRequestFormat {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+/// Label language. Stems and branches are always drawn in Chinese. Aliases: zh, zh-CN, zh-SG (zh-Hans); zh-TW, zh-HK, zh-MO (zh-Hant).
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum BaziChartRenderRequestLang {
+    #[default]
+    #[serde(rename = "en")]
+    En,
+    #[serde(rename = "zh-Hans")]
+    ZhHans,
+    #[serde(rename = "zh-Hant")]
+    ZhHant,
+    /// A value this SDK version does not know about.
+    #[serde(untagged)]
+    Other(String),
+}
+
+impl BaziChartRenderRequestLang {
+    /// The wire value of this variant.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::En => "en",
+            Self::ZhHans => "zh-Hans",
+            Self::ZhHant => "zh-Hant",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for BaziChartRenderRequestLang {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+/// mobile is a narrower table with larger text, made for phone screens.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum BaziChartRenderRequestLayout {
+    #[default]
+    #[serde(rename = "desktop")]
+    Desktop,
+    #[serde(rename = "mobile")]
+    Mobile,
+    /// A value this SDK version does not know about.
+    #[serde(untagged)]
+    Other(String),
+}
+
+impl BaziChartRenderRequestLayout {
+    /// The wire value of this variant.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Desktop => "desktop",
+            Self::Mobile => "mobile",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for BaziChartRenderRequestLayout {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+/// Render the whole chart, only the four pillars, or only the luck pillars.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum BaziChartRenderRequestView {
+    #[default]
+    #[serde(rename = "full")]
+    Full,
+    #[serde(rename = "pillars")]
+    Pillars,
+    #[serde(rename = "luck")]
+    Luck,
+    /// A value this SDK version does not know about.
+    #[serde(untagged)]
+    Other(String),
+}
+
+impl BaziChartRenderRequestView {
+    /// The wire value of this variant.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Full => "full",
+            Self::Pillars => "pillars",
+            Self::Luck => "luck",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for BaziChartRenderRequestView {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -6542,6 +6779,36 @@ impl std::fmt::Display for ClaimsMode {
 pub struct ClientContext {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub request_id: Option<String>,
+}
+
+/// rtl is the traditional order with the year pillar on the right; ltr puts it on the left.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum ColumnOrder {
+    #[default]
+    #[serde(rename = "rtl")]
+    Rtl,
+    #[serde(rename = "ltr")]
+    Ltr,
+    /// A value this SDK version does not know about.
+    #[serde(untagged)]
+    Other(String),
+}
+
+impl ColumnOrder {
+    /// The wire value of this variant.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Rtl => "rtl",
+            Self::Ltr => "ltr",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for ColumnOrder {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -10716,7 +10983,7 @@ pub struct ExperimentalSecondaryProgressionsChartRequest {
     ///
     /// Server default: `"progressed_outside"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub layout: Option<Layout>,
+    pub layout: Option<ExperimentalSecondaryProgressionsChartRequestLayout>,
     /// Draw the progressed ASC/MC glyphs on the outer wheel (requires a known birth time).
     ///
     /// Server default: `false`.
@@ -10788,6 +11055,36 @@ impl ExperimentalSecondaryProgressionsChartRequestAspectSet {
 }
 
 impl std::fmt::Display for ExperimentalSecondaryProgressionsChartRequestAspectSet {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+/// `progressed_outside` (default): French layout with natal planets inside the sign ring and progressed planets on the outer ring. `progressed_inside`: the transits-chart layout, with the progressed planets drawn on the inner lane. Explicit `chart_config.french_style` / `french_transit_natal_planets_inside` values always win.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum ExperimentalSecondaryProgressionsChartRequestLayout {
+    #[default]
+    #[serde(rename = "progressed_outside")]
+    ProgressedOutside,
+    #[serde(rename = "progressed_inside")]
+    ProgressedInside,
+    /// A value this SDK version does not know about.
+    #[serde(untagged)]
+    Other(String),
+}
+
+impl ExperimentalSecondaryProgressionsChartRequestLayout {
+    /// The wire value of this variant.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::ProgressedOutside => "progressed_outside",
+            Self::ProgressedInside => "progressed_inside",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for ExperimentalSecondaryProgressionsChartRequestLayout {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
@@ -14992,36 +15289,6 @@ pub struct KarmicDebt {
     pub content: Option<ArchetypeInterpretation>,
 }
 
-/// Display language: en (default) or hi (Hindi). language is an accepted alias. Localizes all Panchang names, paksha and nakshatra lords, including request-time values. JSON keys, numeric IDs, dates, times and calculation metadata stay unchanged. If both lang and language are supplied, they must match.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
-pub enum Lang {
-    #[default]
-    #[serde(rename = "en")]
-    En,
-    #[serde(rename = "hi")]
-    Hi,
-    /// A value this SDK version does not know about.
-    #[serde(untagged)]
-    Other(String),
-}
-
-impl Lang {
-    /// The wire value of this variant.
-    pub fn as_str(&self) -> &str {
-        match self {
-            Self::En => "en",
-            Self::Hi => "hi",
-            Self::Other(value) => value,
-        }
-    }
-}
-
-impl std::fmt::Display for Lang {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(self.as_str())
-    }
-}
-
 /// Response language: en (default) or hi (Hindi). lang is an alias. Codes and scores stay unchanged.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
 pub enum Language {
@@ -15085,36 +15352,6 @@ impl LatitudeDoctrine {
 }
 
 impl std::fmt::Display for LatitudeDoctrine {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(self.as_str())
-    }
-}
-
-/// `progressed_outside` (default): French layout with natal planets inside the sign ring and progressed planets on the outer ring. `progressed_inside`: the transits-chart layout, with the progressed planets drawn on the inner lane. Explicit `chart_config.french_style` / `french_transit_natal_planets_inside` values always win.
-#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
-pub enum Layout {
-    #[default]
-    #[serde(rename = "progressed_outside")]
-    ProgressedOutside,
-    #[serde(rename = "progressed_inside")]
-    ProgressedInside,
-    /// A value this SDK version does not know about.
-    #[serde(untagged)]
-    Other(String),
-}
-
-impl Layout {
-    /// The wire value of this variant.
-    pub fn as_str(&self) -> &str {
-        match self {
-            Self::ProgressedOutside => "progressed_outside",
-            Self::ProgressedInside => "progressed_inside",
-            Self::Other(value) => value,
-        }
-    }
-}
-
-impl std::fmt::Display for Layout {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
@@ -19770,7 +20007,37 @@ pub struct PanchangRequestV2 {
     ///
     /// Server default: `"en"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub lang: Option<Lang>,
+    pub lang: Option<PanchangRequestV2Lang>,
+}
+
+/// Display language: en (default) or hi (Hindi). language is an accepted alias. Localizes all Panchang names, paksha and nakshatra lords, including request-time values. JSON keys, numeric IDs, dates, times and calculation metadata stay unchanged. If both lang and language are supplied, they must match.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum PanchangRequestV2Lang {
+    #[default]
+    #[serde(rename = "en")]
+    En,
+    #[serde(rename = "hi")]
+    Hi,
+    /// A value this SDK version does not know about.
+    #[serde(untagged)]
+    Other(String),
+}
+
+impl PanchangRequestV2Lang {
+    /// The wire value of this variant.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::En => "en",
+            Self::Hi => "hi",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for PanchangRequestV2Lang {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Default, Serialize, Deserialize)]
@@ -23642,7 +23909,7 @@ pub struct RashifalMeta {
     pub include_interpretation: bool,
     /// Server default: `"en"`.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub lang: Option<Lang>,
+    pub lang: Option<RashifalMetaLang>,
     #[serde(deserialize_with = "crate::de::null_as_default")]
     pub generated_at: String,
 }
@@ -23715,6 +23982,35 @@ impl RashifalMetaEndpoint {
 }
 
 impl std::fmt::Display for RashifalMetaEndpoint {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum RashifalMetaLang {
+    #[default]
+    #[serde(rename = "en")]
+    En,
+    #[serde(rename = "hi")]
+    Hi,
+    /// A value this SDK version does not know about.
+    #[serde(untagged)]
+    Other(String),
+}
+
+impl RashifalMetaLang {
+    /// The wire value of this variant.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::En => "en",
+            Self::Hi => "hi",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for RashifalMetaLang {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
@@ -27848,7 +28144,6 @@ pub struct TertiaryProgressionsRequest {
     pub tertiary_progression: TertiaryProgressionTarget,
 }
 
-/// Built-in report color theme.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
 pub enum Theme {
     #[default]
@@ -30696,6 +30991,36 @@ impl std::fmt::Display for VedicHoroscopeDailyBulkAyanamsha {
     }
 }
 
+/// Reading and rashi display language: en (default) or hi (Hindi). Calculation values and stable IDs stay unchanged.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum VedicHoroscopeDailyBulkLang {
+    #[default]
+    #[serde(rename = "en")]
+    En,
+    #[serde(rename = "hi")]
+    Hi,
+    /// A value this SDK version does not know about.
+    #[serde(untagged)]
+    Other(String),
+}
+
+impl VedicHoroscopeDailyBulkLang {
+    /// The wire value of this variant.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::En => "en",
+            Self::Hi => "hi",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for VedicHoroscopeDailyBulkLang {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
 /// Lunar node calculation.
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
 pub enum VedicHoroscopeDailyBulkNodeType {
@@ -30766,6 +31091,36 @@ impl VedicHoroscopeDailySignAyanamsha {
 }
 
 impl std::fmt::Display for VedicHoroscopeDailySignAyanamsha {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+/// Reading and rashi display language: en (default) or hi (Hindi). Calculation values and stable IDs stay unchanged.
+#[derive(Debug, Clone, PartialEq, Eq, Hash, Default, Serialize, Deserialize)]
+pub enum VedicHoroscopeDailySignLang {
+    #[default]
+    #[serde(rename = "en")]
+    En,
+    #[serde(rename = "hi")]
+    Hi,
+    /// A value this SDK version does not know about.
+    #[serde(untagged)]
+    Other(String),
+}
+
+impl VedicHoroscopeDailySignLang {
+    /// The wire value of this variant.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::En => "en",
+            Self::Hi => "hi",
+            Self::Other(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for VedicHoroscopeDailySignLang {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }

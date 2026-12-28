@@ -41,6 +41,18 @@ async fn v1_chinese_bazi() {
 
 #[tokio::test]
 #[ignore = "needs PRISM_URL: scripts/with_prism.py"]
+async fn v1_chinese_bazi_chart() {
+    let body: types::BaziChartRenderRequest =
+        serde_json::from_str(r#"{"day": 1, "month": 1, "year": 1}"#).unwrap();
+    contract("v1_chinese_bazi_chart", |client| {
+        let body = body.clone();
+        async move { client.chinese().bazi_chart(&body).await }
+    })
+    .await;
+}
+
+#[tokio::test]
+#[ignore = "needs PRISM_URL: scripts/with_prism.py"]
 async fn v1_chinese_bazi_dictionary() {
     let params: params::ChineseBaziDictionaryParams = serde_json::from_str(r#"{}"#).unwrap();
     contract("v1_chinese_bazi_dictionary", |client| {

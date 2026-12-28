@@ -617,7 +617,7 @@ pub struct VedicHoroscopeDailyBulkParams {
     ///
     /// Server default: `"en"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub lang: Option<Lang>,
+    pub lang: Option<VedicHoroscopeDailyBulkLang>,
     /// Alias of lang. If both are supplied, they must match.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub language: Option<Language>,
@@ -655,7 +655,7 @@ pub struct VedicHoroscopeDailySignParams {
     ///
     /// Server default: `"en"`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub lang: Option<Lang>,
+    pub lang: Option<VedicHoroscopeDailySignLang>,
     /// Alias of lang. If both are supplied, they must match.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub language: Option<Language>,
